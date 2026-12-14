@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Logmein - My Contacts</title>
+</head>
+<body>
+
+    <h1>My Contacts</h1>
+
+    <p>
+        Logged in as: {{ request.user.username }}
+    </p>
+
+    <table border="1" cellpadding="8">
+        <tr>
+            <th>Name</th>
+            <th>Phone Number</th>
+        </tr>
+
+        {% for contact in contacts %}
+        <tr>
+            <td>{{ contact.name }}</td>
+            <td>{{ contact.phone }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="2">No contacts entered yet.</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    <p>
+        <a href="{% url 'contact_form' %}">
+            Add Another Contact
+        </a>
+    </p>
+
+    <p>
+        <a href="{% url 'logout' %}">
+            Logout
+        </a>
+    </p>
+
+</body>
+</html>

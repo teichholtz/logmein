@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Logmein - Enter Contact</title>
+</head>
+<body>
+
+    <h1>Logmein</h1>
+
+    <p>
+        Logged in as: {{ request.user.username }}
+    </p>
+
+    <h2>Enter Contact Information</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <p>
+            Name:<br>
+            {{ form.name }}
+        </p>
+
+        <p>
+            Phone Number:<br>
+            {{ form.phone }}
+        </p>
+
+        <button type="submit">Save Contact</button>
+    </form>
+
+    <p>
+        <a href="{% url 'contact_list' %}">
+            View My Contacts
+        </a>
+    </p>
+
+    <p>
+        <a href="{% url 'logout' %}">
+            Logout
+        </a>
+    </p>
+
+</body>
+</html>
